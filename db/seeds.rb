@@ -7,3 +7,27 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+User.destroy_all
+Post.destroy_all
+PostEditor.destroy_all
+
+creator = User.create!(
+  name: "Mohamed",
+  email: "mohamed@test.com"
+)
+
+editor = User.create!(
+  name: "Ahmed",
+  email: "ahmed@test.com"
+)
+
+post = Post.create!(
+  title: "Rails Associations",
+  content: "Lab 4A example",
+  creator: creator
+)
+
+PostEditor.create!(
+  post: post,
+  user: editor
+)
